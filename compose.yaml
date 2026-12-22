@@ -1,0 +1,14 @@
+# lms-wled-bridge — audio di Lyrion -> LED WLED
+# Rete host: deve raggiungere Lyrion (:9000), Mosquitto (1883) e il WLED via UDP (21324).
+# Le credenziali MQTT stanno in .env (non versionato).
+services:
+  lms-wled-bridge:
+    build: .
+    container_name: lms-wled-bridge
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env
+    environment:
+      TZ: Europe/Rome
+    command: ["python3", "-u", "bridge.py"]
